@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -39,8 +40,8 @@ fun QuestionScreen(
                     .fillMaxWidth()
                     .padding(vertical = 4.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (selectedOption == option) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.secondaryContainer
+                    containerColor = if (selectedOption == option) Color(0xFFE91E63)
+                    else Color(0xFFC9D4DC)
                 )
 
             ) {
@@ -53,7 +54,8 @@ fun QuestionScreen(
             modifier = Modifier.align (Alignment.End)
                 .fillMaxWidth()
             ,
-            enabled = selectedOption != null
+            enabled = selectedOption != null,
+            colors = ButtonDefaults.buttonColors(Color(0xFF4894D2))
         ){
             Text("Next")
         }

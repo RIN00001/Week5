@@ -1,5 +1,10 @@
 package com.example.week5.Soal1
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DirectionsBike
+import androidx.compose.material.icons.filled.DirectionsRun
+import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -13,21 +18,19 @@ class ProfileViewModel : ViewModel(){
             height = 175,
             weight = 70,
             age = 25,
-            workouts = listOf(
-                Workout("Running"),
-                Workout("Swimming"),
-            ),
+            workouts = listOf(),
             isFriended = false
         )
     )
         private set
+
     var availableWorkouts by mutableStateOf(
         listOf(
-            Workout("Morning Yoga"),
-            Workout("Cardio Blast"),
-            Workout("Strength Training"),
-            Workout("Evening Run"),
-            Workout("Cycling")
+            Workout("Morning Yoga", icon = Icons.Default.SelfImprovement),
+            Workout("Cardio Blast", icon = Icons.Default.DirectionsRun),
+            Workout("Strength Training", icon = Icons.Default.FitnessCenter),
+            Workout("Evening Run", icon = Icons.Default.DirectionsRun),
+            Workout("Cycling", icon = Icons.Default.DirectionsBike)
         )
     )
         private set
@@ -38,18 +41,38 @@ class ProfileViewModel : ViewModel(){
         Profile("RudiTak", 170, 65, 18, emptyList())
     )
 
-    fun addFriend(friendName: String){
+    fun toggleFriend(friendName: String) {
+        var addedFriend = false
+
         friends = friends.map {
-            if(it.name == friendName) it.copy(isFriended = true) else it
-
+            if (it.name == friendName) {
+                val newState = !it.isFriended
+                if (newState) addedFriend = true
+                it.copy(isFriended = newState)
+            } else it
         }
+
+        profile = profile.copy(
+            friendCount = profile.friendCount + if (addedFriend) 1 else -1
+        )
     }
 
-    fun toggleWorkout(name: String){
-            availableWorkouts = availableWorkouts.map {
-                if(it.name == name) it.copy(selected = !it.selected) else it
-            }
-        val selectedWorkouts = availableWorkouts.filter {it.selected}
-        profile = profile.copy(workouts = selectedWorkouts)
+
+    fun toggleWorkout(name: String) {
+        var added = false
+
+        availableWorkouts = availableWorkouts.map {
+            if (it.name == name) {
+                val newState = !it.selected
+                if (newState) added = true
+                it.copy(selected = newState)
+            } else it
+        }
+
+        profile = profile.copy(
+            calories = profile.calories + if (added) 1 else -1
+        )
     }
+
+
 }

@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -25,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -32,12 +34,9 @@ import androidx.compose.ui.unit.dp
 
 @Preview(showBackground = true)
 @Composable
-fun ViewCardPreview() {
+fun WorkoutCardPreview() {
     WorkoutCard(
-        workout = Workout(
-            name = "Morning Yoga",
-            selected = false
-        ),
+        workout = Workout("Morning Yoga", icon = Icons.Default.SelfImprovement),
         onToggle = {}
     )
 }
@@ -45,7 +44,7 @@ fun ViewCardPreview() {
 fun WorkoutCard(
     workout: Workout,
     onToggle: () -> Unit,
-) {
+    ) {
     Card(
         colors = CardDefaults.cardColors(containerColor = Color(0xFFEDF9EF))
         , modifier = Modifier
@@ -62,14 +61,15 @@ fun WorkoutCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
-                        .size(40.dp)
+                        .size(60.dp)
                         .background(Color(0xFFBDE6C2), shape = CircleShape),
                     contentAlignment = Alignment.Center
                 ){
                     Icon(
-                        imageVector = Icons.Default.Person,
+                        imageVector = workout.icon,
                         contentDescription = null,
-                        tint = Color(0xFF2E7D32)
+                        tint = Color(0xFF2E7D32),
+                        modifier = Modifier.size(40.dp)
                     )
                 }
                 Spacer(Modifier.width(16.dp))
@@ -78,9 +78,9 @@ fun WorkoutCard(
                     Text(
                         text = workout.name,
                         style = MaterialTheme.typography.bodyLarge.copy(
-                            color = Color.Black
+                            color = Color.Black,
+                            fontWeight = FontWeight.Bold
                         ),
-                        fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = when (workout.name){

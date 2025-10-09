@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -56,7 +57,7 @@ fun ResultScreen(score: Int, total: Int, onRestart: () -> Unit, answers: List<Us
                                     shape = MaterialTheme.shapes.medium
                                 )
                             , colors = CardDefaults.cardColors(
-                                containerColor = MaterialTheme.colorScheme.surfaceVariant
+                                containerColor = Color(0xFFD2B9BC)
                             )
                         ) {
 
@@ -94,7 +95,8 @@ fun ResultScreen(score: Int, total: Int, onRestart: () -> Unit, answers: List<Us
             }
             Spacer(Modifier.height(24.dp))
             Button(
-                onClick = onRestart
+                onClick = onRestart,
+                colors = ButtonDefaults.buttonColors(Color(0xFF21A1DE))
             ) {
                 Text("Restart Quiz")
             }
