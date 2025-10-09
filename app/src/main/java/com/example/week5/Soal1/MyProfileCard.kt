@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Whatshot
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 
 @Preview(showBackground = true)
@@ -67,8 +68,10 @@ fun MyProfileCard(profile: Profile) {
                 Column {
                     Text(
                         text = "${profile.name}, ${profile.age}",
-                        style = MaterialTheme.typography.titleMedium.copy(color = Color.Black)
-                    )
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            color = Color.Black,
+                            fontWeight = FontWeight.Bold
+                        ),                    )
                     Spacer(Modifier.height(4.dp))
 
                     Text(

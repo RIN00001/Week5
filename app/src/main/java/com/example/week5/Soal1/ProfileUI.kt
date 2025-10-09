@@ -10,6 +10,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -36,7 +38,10 @@ fun ProfileScreen(viewModel: ProfileViewModel = viewModel()) {
     ) {
         Text(
             text = "Profile",
-            style = MaterialTheme.typography.headlineMedium
+            style = MaterialTheme.typography.bodyLarge.copy(
+                color = Color.Black,
+                fontWeight = FontWeight.Bold
+            ),
         )
 
         Spacer(Modifier.height(12.dp))
@@ -45,7 +50,11 @@ fun ProfileScreen(viewModel: ProfileViewModel = viewModel()) {
 
         Spacer(Modifier.height(16.dp))
 
-        Text("Friend Suggestion", style = MaterialTheme.typography.titleMedium)
+        Text("Friend Suggestion",
+            style = MaterialTheme.typography.bodyLarge.copy(
+            color = Color.Black,
+            fontWeight = FontWeight.Bold
+        ),)
         Spacer(Modifier.height(8.dp))
 
         Row(
