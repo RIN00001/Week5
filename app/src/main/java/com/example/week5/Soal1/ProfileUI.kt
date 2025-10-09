@@ -1,6 +1,5 @@
 package com.example.week5.Soal1
 
-
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn

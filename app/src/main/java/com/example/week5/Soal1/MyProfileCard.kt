@@ -102,7 +102,7 @@ private fun IconText(icon: ImageVector, value: Int,color: Color) {
             imageVector = icon,
             contentDescription = null,
             tint = color,
-            modifier = Modifier.size(18.dp)
+            modifier = Modifier.size(25.dp)
         )
         Spacer(Modifier.width(4.dp))
         Text(text = value.toString(), color = Color.Gray, style = MaterialTheme.typography.bodySmall)
