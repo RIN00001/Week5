@@ -76,43 +76,93 @@ class QuizViewModel : ViewModel(){
                 Options("こ", false)
             )
         ),
-
+        Question(
+            text = "What is the Japanese word for 'thank you'?",
+            options = listOf(
+                Options("こんにちは", false),
+                Options("ありがとう", true),
+                Options("さようなら", false),
+                Options("すみません", false)
+            )
+        ),
+        Question(
+            text = "Which city is famous for its cherry blossoms in Japan?",
+            options = listOf(
+                Options("Osaka", false),
+                Options("Kyoto", true),
+                Options("Sapporo", false),
+                Options("Nagoya", false)
+            )
+        ),
+        Question(
+            text = "Who is the legendary samurai known for his duels?",
+            options = listOf(
+                Options("Oda Nobunaga", false),
+                Options("Miyamoto Musashi", true),
+                Options("Toyotomi Hideyoshi", false),
+                Options("Tokugawa Ieyasu", false)
+            )
+        ),
+        Question(
+            text = "What is the traditional Japanese garment called?",
+            options = listOf(
+                Options("Hanbok", false),
+                Options("Kimono", true),
+                Options("Cheongsam", false),
+                Options("Sari", false)
+            )
+        ),
+        Question(
+            text = "Which dish consists of raw fish served over rice?",
+            options = listOf(
+                Options("Tempura", false),
+                Options("Sushi", true),
+                Options("Ramen", false),
+                Options("Okonomiyaki", false)
+            )
+        )
     )
 
     fun selectOption(option: Options){
         selectedOption = option
     }
 
-    fun nextQuestion(){
+    fun nextQuestion() {
         selectedOption?.let { selected ->
             val answer = UserAnswer(
                 question = currentQuestion,
                 selectedOption = selected
             )
             user.answers.add(answer)
+            currentQuestion.isAnswered = true
 
-            if(selected.isCorrect){
+            if (selected.isCorrect) {
                 user = user.copy(score = user.score + 1)
             }
 
-            if(currentIndex < questions.size - 1){
-                currentIndex++
-                selectedOption = null
-            } else {
+            val next = getRandomUnansweredQuestion()
+            if (next == null) {
                 isFinished = true
+            } else {
+                selectedOption = null
+                currentIndex = questions.indexOf(next)
             }
         }
+    }
 
 
+    fun getRandomUnansweredQuestion(): Question? {
+        val unanswered = questions.filter { !it.isAnswered }
+        return if (unanswered.isNotEmpty()) unanswered.random() else null
+    }
 
-
-}
-
-    fun restartQuiz(){
+    fun restartQuiz() {
         user = User(name = user.name)
         currentIndex = 0
         selectedOption = null
         isFinished = false
+        questions.forEach { it.isAnswered = false }
     }
+
     fun totalQuestions(): Int = questions.size
 }

@@ -22,7 +22,41 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun ResultScreenPreview(){
+    val sampleAnswers = listOf(
+        UserAnswer(
+            question = Question(
+                text = "What is the capital of France?",
+                options = listOf(
+                    Options("Berlin", false),
+                    Options("Madrid", false),
+                    Options("Paris", true),
+                    Options("Rome", false)
+                )
+            ),
+            selectedOption = Options("Berlin", false)
+        ),
+        UserAnswer(
+            question = Question(
+                text = "What is 2 + 2?",
+                options = listOf(
+                    Options("3", false),
+                    Options("4", true),
+                    Options("5", false),
+                    Options("6", false)
+                )
+            ),
+            selectedOption = Options("4", true)
+        )
+    )
+    ResultScreen(score = 1, total = 2, onRestart = {}, answers = sampleAnswers)
+}
 
 @Composable
 fun ResultScreen(score: Int, total: Int, onRestart: () -> Unit, answers: List<UserAnswer>){
@@ -37,62 +71,7 @@ fun ResultScreen(score: Int, total: Int, onRestart: () -> Unit, answers: List<Us
             style = MaterialTheme.typography.headlineMedium
         )
             Spacer(Modifier.height(24.dp))
-            if (incorrectAnswer.isNotEmpty()){
-                LazyRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 150.dp)
-                ) {
-                    items(incorrectAnswer.size){ index ->
-                        val answer = answers[index]
-                        val correctAnswer = answer.question.options.first{ it.isCorrect}
-                        Card(
-                            modifier = Modifier
-                                .width(300.dp)
-                                .height(200.dp)
-                                .padding(8.dp)
-                                .shadow(
-                                    elevation = 4.dp,
-                                    shape = MaterialTheme.shapes.medium
-                                )
-                            , colors = CardDefaults.cardColors(
-                                containerColor = Color(0xFFD2B9BC)
-                            )
-                        ) {
-
-                            Column(modifier = Modifier.padding(16.dp)) {
-                                Text(
-                                    text = "Q${index + 1}: ${answer.question.text}",
-                                    style = MaterialTheme.typography.titleMedium
-                                )
-                                Spacer(Modifier.height(16.dp))
-                                Text(
-                                    text = "Your Answer: ${answer.selectedOption.text}",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = Color(0xFFE91E63)
-                                )
-                                Spacer(Modifier.height(8.dp))
-                                Text(
-                                    text = "Correct Answer: ${correctAnswer.text}",
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = Color(0xFF388E3C)
-                                )
-                            }
-
-                        }
-                    }
-                }
-                Text(
-                    text = "Your Score: $score / $total",
-                    style = MaterialTheme.typography.titleLarge
-                )
-            } else {
-                Text(
-                    text = "Perfect Score! $score / $total",
-                    style = MaterialTheme.typography.titleLarge
-                )
-            }
+            ResultCard(score = score, total = total, answers = answers)
             Spacer(Modifier.height(24.dp))
             Button(
                 onClick = onRestart,

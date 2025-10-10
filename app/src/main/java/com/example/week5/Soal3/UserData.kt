@@ -6,6 +6,7 @@ data class Options(
 )
 data class Question(
     val text: String,
+    var isAnswered: Boolean = false,
     val options: List<Options>
 )
 data class UserAnswer(
