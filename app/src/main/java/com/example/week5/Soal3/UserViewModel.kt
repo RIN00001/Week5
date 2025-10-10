@@ -158,11 +158,13 @@ class QuizViewModel : ViewModel(){
 
     fun restartQuiz() {
         user = User(name = user.name)
-        currentIndex = 0
         selectedOption = null
         isFinished = false
         questions.forEach { it.isAnswered = false }
+        val first = getRandomUnansweredQuestion()
+        currentIndex = if (first != null) questions.indexOf(first) else 0
     }
+
 
     fun totalQuestions(): Int = questions.size
 }
