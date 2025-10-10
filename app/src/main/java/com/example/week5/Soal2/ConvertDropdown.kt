@@ -12,6 +12,21 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+
+@Preview(showBackground = true)
+@Composable
+fun CurrencyDropdownPreview() {
+    val currencyList = listOf("IDR", "USD", "SGD", "YEN")
+    var selectedCurrency by remember { mutableStateOf(currencyList[0]) }
+
+    CurrencyDropdown(
+        label = "Select Currency",
+        selectedCurrency = selectedCurrency,
+        onCurrencySelected = { selectedCurrency = it },
+        currencyOptions = currencyList
+    )
+}
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
